@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Whatnot MTG Responder",
+  "version": "1.0.0",
+  "description": "Responds to /mtg chat commands on Whatnot with MTG card names, TCGCSV/TCGPlayer low prices (Non-Foil & Foil), and printing lookups via Scryfall.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://whatnot.com/*",
+    "https://www.whatnot.com/*",
+    "https://tcgcsv.com/*",
+    "https://api.scryfall.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://whatnot.com/*",
+        "https://www.whatnot.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Whatnot MTG Responder",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
